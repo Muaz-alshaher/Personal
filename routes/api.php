@@ -1,6 +1,9 @@
 <?php
 
 use App\Http\Controllers\Api\V1\Auth\GoogleController;
+use App\Http\Controllers\CartController;
+use App\Http\Controllers\CourseController;
+use App\Http\Controllers\ProductController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -14,12 +17,31 @@ Route::get('/user', function (Request $request) {
 Route::prefix('v1')->name('api.v1.')->group(function () {
     // Example user resource routes
    // Route::get('/users', [AuthController::class, 'index'])->name('users.index');
-// Route::get('/auth/google/redirect', [GoogleController::class, 'redirect']);
-// Route::get('/auth/google/callback', [GoogleController::class, 'callback']);
+ Route::get('/auth/google/redirect', [GoogleController::class, 'redirect']);
+ Route::get('/auth/google/callback', [GoogleController::class, 'callback']);
 
 Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
     return $request->user();
  });
 
+ Route::post('/store_course' ,[CourseController::class , 'store_course'])->name('store_course');
+ Route::get('/show_course' ,[CourseController::class , 'show_course'])->name('show_course');
+ Route::put('/update_course/{id}' ,[CourseController::class , 'update_course'])->name('update_course');
+ Route::delete('/delete_course/{id}' ,[CourseController::class , 'delete_course'])->name('delete_course');
 
+ Route::post('/store_product' ,[ProductController::class , 'store_product'])->name('store_product');
+ Route::get('/show_product' ,[ProductController::class , 'show_product'])->name('show_product');
+ Route::get('/show_product/{id}',[ProductController::class,'product'])->name('product');
+ Route::put('/update_product/{id}' ,[ProductController::class , 'update_product'])->name('update_product');
+ Route::delete('/delete_product/{id}' ,[ProductController::class , 'delete_product'])->name('delete_product');
+ Route::get('/search_product' ,[ProductController::class , 'search_product'])->name('search_product');
+ Route::middleware('auth:sanctum')->group(function () {
+    Route::post('/add_to_cart' ,[CartController::class , 'addToCart'])->name('addToCart');
+    Route::get('/show_cart_user' ,[CartController::class , 'viewCart'])->name('viewCart');
+    Route::delete('/remove_from_cart/{id}' ,[CartController::class , 'removeFromCart'])->name('removeFromCart');
+
+    Route::post('/add_order' ,[CartController::class , 'addOrder'])->name('addOrder');
+    Route::get('/show_orders' ,[CartController::class , 'showOrders'])->name('showOrders');
+ });
+ Route::get('/show_all_orders' ,[CartController::class , 'showAllOrders'])->name('showAllOrders');
 });

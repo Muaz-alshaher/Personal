@@ -31,7 +31,11 @@ class GoogleController extends Controller
         );
 
         Auth::login($user);
-
-        return redirect('http://localhost:3000/dashboard');
+        return response()->json([
+            'user' => $user,
+            'message' => 'Login successful'
+        ], 200);
     }
+
+    
 }
