@@ -3,8 +3,65 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\Models\Artical;
 
 class ArticalController extends Controller
 {
-    //
+    public function storeArtical(Request $request) {
+        $artialValidated = $request->validate(
+            [
+            'title'=>'required|string ',
+            'content'=>'required|string',
+            'image'=>'required|image|mimes:jpeg,png,jpg,gif|max:2048'
+            ]
+        );
+        $artical = new Artical();
+        $artical->title = $artialValidated['title'];
+        $artical->content = $artialValidated['content'];
+        if($request->hasFile('image')) {
+            $artical_image = $request->file('image')->store('image/artical','public');
+            $artical->image = $artical_image ;
+        }
+        $artical->save();
+        return response()->json(
+            [
+                'message'=>'store artical successfuly',
+                'artical'=>$artical
+            ],
+            201
+        );
+    }
+
+    public function updateArtical(Request $request,$id) {
+        $artical = Artical::findOrFail($id);
+        if($request->title) {
+            $artical->title = $request->title;
+        }
+        if($request->content) {
+            $artical->content = $request->content;
+        }
+        if($request->hasFile('image')) {
+            $path_image = $request->file('image')->store('image/artical','public');
+            $artical->image = $path_image;
+        }
+        $artical->save();
+        return response()->json(
+            [
+                'message'=>'update artical successfuly',
+                'artical'=>$artical
+            ],
+            200
+        );
+    }
+
+    public function deleteArtical($id) {
+        $artical  = Artical::findOrFail($id);
+        $artical->delete();
+        return response()->json(
+            [
+                'message'=>'artical deleted successfuly'
+            ],
+            200
+        );
+    }
 }

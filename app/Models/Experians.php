@@ -6,5 +6,5 @@ use Illuminate\Database\Eloquent\Model;
 
 class Experians extends Model
 {
-    //
+    protected $guarded =  ['id'];
 }

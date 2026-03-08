@@ -71,7 +71,7 @@ class ProductController extends Controller
             $product->price = $request->price;
         }
         if ($request->hasFile('image')) {
-            $imagePath = $request->file('image')->store('products', 'public');
+            $imagePath = $request->file('image')->store('image/products', 'public');
             $product->image = $imagePath;
         }
 

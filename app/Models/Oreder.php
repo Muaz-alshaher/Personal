@@ -3,7 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
-
+use App\Models\Product;
 class Oreder extends Model
 {
     protected $fillable = [
@@ -16,6 +16,6 @@ class Oreder extends Model
    }
 
    public function order_items(){
-        return $this->hasMany(OrderItem::class) ;
+        return $this->belongsToMany(Product::class,'order_items') ;
    }
 }

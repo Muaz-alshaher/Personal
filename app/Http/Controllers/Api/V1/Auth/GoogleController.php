@@ -31,11 +31,8 @@ class GoogleController extends Controller
         );
 
         Auth::login($user);
-        return response()->json([
-            'user' => $user,
-            'message' => 'Login successful'
-        ], 200);
+     return redirect('http://192.168.78.1:8080/product');
     }
 
-    
+
 }

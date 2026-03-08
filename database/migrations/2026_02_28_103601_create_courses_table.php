@@ -16,7 +16,7 @@ return new class extends Migration
             $table->string('title');
             $table->text('description');
             $table->string('image')->nullable();
-            $table->url('link');
+            $table->string('link');
             $table->enum('category', ['beginner', 'intermediate', 'advanced']);
             $table->timestamps();
         });

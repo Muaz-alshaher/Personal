@@ -10,4 +10,4 @@ Route::get('/', function () {
 Route::get('/auth/google/redirect', [GoogleController::class, 'redirect']);
 Route::get('/auth/google/callback', [GoogleController::class, 'callback']);
 
-Route::get('/me', fn() => auth()->user());
+// Route::get('/me', fn() => auth()->user());

@@ -46,9 +46,13 @@ class User extends Authenticatable
         ];
     }
 
-    public function carts()
-    {
-        return $this->hasMany(Cart::class);
+     public function products() {
+        return $this->belongsToMany(Product::class,'cart');
     }
-    
+
+    // public function carts()
+    // {
+    //     return $this->hasMany(Cart::class);
+    // }
+
 }
