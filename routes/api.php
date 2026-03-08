@@ -1,9 +1,9 @@
 <?php
 
 use App\Http\Controllers\Api\V1\Auth\GoogleController;
-use App\Http\Controllers\Api\V1\CartController;
-use App\Http\Controllers\Api\V1\CourseController;
-use App\Http\Controllers\Api\V1\ProductController;
+use App\Http\Controllers\CartController;
+use App\Http\Controllers\CourseController;
+use App\Http\Controllers\ProductController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -17,12 +17,12 @@ Route::get('/user', function (Request $request) {
 Route::prefix('v1')->name('api.v1.')->group(function () {
     // Example user resource routes
    // Route::get('/users', [AuthController::class, 'index'])->name('users.index');
- Route::get('/auth/google/redirect', [GoogleController::class, 'redirect']);
- Route::get('/auth/google/callback', [GoogleController::class, 'callback']);
+//  Route::get('/auth/google/redirect', [GoogleController::class, 'redirect']);
+//  Route::get('/auth/google/callback', [GoogleController::class, 'callback']);
 
-Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
-    return $request->user();
- });
+// Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
+//     return $request->user();
+//  });
 
  Route::post('/store_course' ,[CourseController::class , 'store_course'])->name('store_course');
  Route::get('/show_course' ,[CourseController::class , 'show_course'])->name('show_course');
@@ -44,4 +44,25 @@ Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
     Route::get('/show_orders' ,[CartController::class , 'showOrders'])->name('showOrders');
  });
  Route::get('/show_all_orders' ,[CartController::class , 'showAllOrders'])->name('showAllOrders');
+
+
+//Cv
+Route::post('/store/cv',[CvController::class, 'storeCv'])->name('store.cv');
+Route::patch('/update/cv/{id}',[CvController::class, 'updateCv'])->name('cv.update');
+Route::delete('/delete/cv/{id}',[CvController::class, 'deleteCv'])->name('cv.delete');
+//Experians
+Route::post('/store/experians',[ExperiansController::class, 'storeExperians'])->name('experians.store');
+Route::patch('/update/experians/{id}',[ExperiansController::class, 'updateExperians'])->name('experians.update');
+Route::delete('/delete/experians/{id}',[ExperiansController::class, 'deleteExperians'])->name('experians.delete');
+//artical
+Route::post('/store/artical',[ArticalController::class, 'storeArtical'])->name('artical.store');
+Route::patch('/update/artical/{id}',[ArticalController::class, 'updateArtical'])->name('artical.update');
+Route::delete('/delete/artical/{id}',[ArticalController::class, 'deleteArtical'])->name('artical.delete');
+//Certificate
+Route::post('/store/certificate',[CertificateController::class, 'storeCertificate'])->name('certificate.store');
+Route::patch('/update/certificate/{id}',[CertificateController::class, 'updateCertificate'])->name('certificate.update');
+//Route::delete('/delete/certificate',[CertificateController::class, 'deleteCertificate'])->name('certificate.delete');
+//Conect
+Route::post('/store/conect',[ConectController::class, 'storeConect'])->name('conect.store');
 });
+

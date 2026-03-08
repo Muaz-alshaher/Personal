@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use App\Models\Oreder;
 
 class Product extends Model
 {
@@ -11,6 +12,11 @@ class Product extends Model
         'description',
         'price',
     ];
+     public function users() {
+        return $this->belongsToMany(User::class,'cart');
+    }
+    public function order() {
+        return $this->belongsToMany(Oreder::class,'order_items');
+    }
 
-    
 }
