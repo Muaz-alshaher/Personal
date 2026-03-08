@@ -64,4 +64,24 @@ class ArticalController extends Controller
             200
         );
     }
+
+    public function show_article() {
+        $articals = Artical::all();
+        return response()->json(
+            [
+                'articals'=>$articals
+            ],
+            200
+        );
+    }
+
+    public function latest_articles() {
+        $articles = Artical::latest()->take(3)->get();
+        return response()->json(
+            [
+                'articles'=>$articles
+            ],
+            200
+        );
+    }
 }
