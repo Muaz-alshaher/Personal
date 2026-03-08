@@ -1,7 +1,8 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllersapp\Api\V1;
 
+use App\Http\Controllers\Controller;
 use App\Models\Course;
 use Illuminate\Http\Request;
 
@@ -87,5 +88,5 @@ class CourseController extends Controller
 
         return response()->json(['message' => 'Course deleted successfully'], 200);
     }
-    
+
 }

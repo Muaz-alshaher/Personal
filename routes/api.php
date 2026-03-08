@@ -1,9 +1,9 @@
 <?php
 
 use App\Http\Controllers\Api\V1\Auth\GoogleController;
-use App\Http\Controllers\CartController;
-use App\Http\Controllers\CourseController;
-use App\Http\Controllers\ProductController;
+use App\Http\Controllers\Api\V1\CartController;
+use App\Http\Controllers\Api\V1\CourseController;
+use App\Http\Controllers\Api\V1\ProductController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
