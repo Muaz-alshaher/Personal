@@ -4,11 +4,6 @@ use App\Http\Controllers\Api\V1\Auth\GoogleController;
 use App\Http\Controllers\CartController;
 use App\Http\Controllers\CourseController;
 use App\Http\Controllers\ProductController;
-use App\Http\Controllers\CvController;
-use App\Http\Controllers\ExperiansController;
-use App\Http\Controllers\ArticalController;
-use App\Http\Controllers\CertificateController;
-use App\Http\Controllers\ConectController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
