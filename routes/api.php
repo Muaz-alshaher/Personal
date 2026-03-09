@@ -21,7 +21,7 @@ Route::get('/user', function (Request $request) {
 
 
 
-// Route::prefix('v1')->name('api.v1.')->group(function () {
+Route::prefix('v1')->name('api.v1.')->group(function () {
     // Example user resource routes
    // Route::get('/users', [AuthController::class, 'index'])->name('users.index');
  Route::get('/auth/google/redirect', [GoogleController::class, 'redirect']);
@@ -78,9 +78,6 @@ Route::patch('/update/certificate/{id}',[CertificateController::class, 'updateCe
 //Route::delete('/delete/certificate',[CertificateController::class, 'deleteCertificate'])->name('certificate.delete');
 //Conect
 Route::post('/store/conect',[ConectController::class, 'storeConect'])->name('conect.store');
-<<<<<<< HEAD
 
 });
-=======
->>>>>>> c23c9d31ef1ecc40b5a0bee84e3a2ea3d9348a5a
 
