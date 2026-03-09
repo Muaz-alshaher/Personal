@@ -1,9 +1,16 @@
 <?php
 
+use App\Http\Controllers\Api\V1\ArticalController;
 use App\Http\Controllers\Api\V1\Auth\GoogleController;
-use App\Http\Controllers\CartController;
-use App\Http\Controllers\CourseController;
-use App\Http\Controllers\ProductController;
+use App\Http\Controllers\Api\V1\Auth\LoginController;
+use App\Http\Controllers\Api\V1\CartController;
+use App\Http\Controllers\Api\V1\CertificateController;
+use App\Http\Controllers\Api\V1\ConectController;
+use App\Http\Controllers\Api\V1\CourseController;
+use App\Http\Controllers\Api\V1\CvController;
+use App\Http\Controllers\Api\V1\ExperiansController;
+use App\Http\Controllers\Api\V1\ProductController;
+use Illuminate\Auth\Events\Login;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -17,8 +24,11 @@ Route::get('/user', function (Request $request) {
 Route::prefix('v1')->name('api.v1.')->group(function () {
     // Example user resource routes
    // Route::get('/users', [AuthController::class, 'index'])->name('users.index');
-//  Route::get('/auth/google/redirect', [GoogleController::class, 'redirect']);
-//  Route::get('/auth/google/callback', [GoogleController::class, 'callback']);
+ Route::get('/auth/google/redirect', [GoogleController::class, 'redirect']);
+ Route::get('/auth/google/callback', [GoogleController::class, 'callback']);
+
+ Route::post('login',[LoginController::class,'Login'])->name('login');
+ Route::post('logout',[LoginController::class, 'Logout'])->name('logout') ;
 
 // Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
 //     return $request->user();
@@ -64,5 +74,6 @@ Route::patch('/update/certificate/{id}',[CertificateController::class, 'updateCe
 //Route::delete('/delete/certificate',[CertificateController::class, 'deleteCertificate'])->name('certificate.delete');
 //Conect
 Route::post('/store/conect',[ConectController::class, 'storeConect'])->name('conect.store');
+
 });
 
