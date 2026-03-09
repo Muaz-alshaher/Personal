@@ -13,9 +13,10 @@ class CourseController extends Controller
         $request->validate([
             'title' => 'required|string|max:255',
             'description' => 'required|string',
-            'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
+            //'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
             'link' => 'required|url',
             'category' => 'required|in:beginner,intermediate,advanced',
+            'duration'=>'required|string'
         ]);
 
         $course = new Course();
@@ -23,11 +24,12 @@ class CourseController extends Controller
         $course->description = $request->description;
         $course->link = $request->link;
         $course->category = $request->category;
+        $course->duration = $request->duration;
 
-        if ($request->hasFile('image')) {
-            $imagePath = $request->file('image')->store('courses', 'public');
-            $course->image = $imagePath;
-        }
+        // if ($request->hasFile('image')) {
+        //     $imagePath = $request->file('image')->store('courses', 'public');
+        //     $course->image = $imagePath;
+        // }
 
         $course->save();
 
@@ -50,9 +52,10 @@ class CourseController extends Controller
         $request->validate([
             'title' => 'sometimes|required|string|max:255',
             'description' => 'sometimes|required|string',
-            'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
+            // 'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
             'link' => 'sometimes|required|url',
             'category' => 'sometimes|required|in:beginner,intermediate,advanced',
+            'duration'=>'sometimes|string'
         ]);
 
         if ($request->has('title')) {
@@ -67,10 +70,13 @@ class CourseController extends Controller
         if ($request->has('category')) {
             $course->category = $request->category;
         }
-        if ($request->hasFile('image')) {
-            $imagePath = $request->file('image')->store('courses', 'public');
-            $course->image = $imagePath;
+        if ($request->has('duration')) {
+            $course->duration = $request->duration;
         }
+        // if ($request->hasFile('image')) {
+        //     $imagePath = $request->file('image')->store('courses', 'public');
+        //     $course->image = $imagePath;
+        // }
 
         $course->save();
 

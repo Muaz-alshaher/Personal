@@ -21,7 +21,7 @@ Route::get('/user', function (Request $request) {
 
 
 
-Route::prefix('v1')->name('api.v1.')->group(function () {
+// Route::prefix('v1')->name('api.v1.')->group(function () {
     // Example user resource routes
    // Route::get('/users', [AuthController::class, 'index'])->name('users.index');
  Route::get('/auth/google/redirect', [GoogleController::class, 'redirect']);
@@ -56,6 +56,8 @@ Route::prefix('v1')->name('api.v1.')->group(function () {
  Route::get('/show_all_orders' ,[CartController::class , 'showAllOrders'])->name('showAllOrders');
 
 
+
+// });
 //Cv
 Route::post('/store/cv',[CvController::class, 'storeCv'])->name('store.cv');
 Route::patch('/update/cv/{id}',[CvController::class, 'updateCv'])->name('cv.update');
@@ -68,12 +70,17 @@ Route::delete('/delete/experians/{id}',[ExperiansController::class, 'deleteExper
 Route::post('/store/artical',[ArticalController::class, 'storeArtical'])->name('artical.store');
 Route::patch('/update/artical/{id}',[ArticalController::class, 'updateArtical'])->name('artical.update');
 Route::delete('/delete/artical/{id}',[ArticalController::class, 'deleteArtical'])->name('artical.delete');
+Route::get('/articles',[ArticalController::class, 'show_article'])->name('article.get');
+Route::get('/latest-articles',[ArticalController::class, 'latest_articles']);
 //Certificate
 Route::post('/store/certificate',[CertificateController::class, 'storeCertificate'])->name('certificate.store');
 Route::patch('/update/certificate/{id}',[CertificateController::class, 'updateCertificate'])->name('certificate.update');
 //Route::delete('/delete/certificate',[CertificateController::class, 'deleteCertificate'])->name('certificate.delete');
 //Conect
 Route::post('/store/conect',[ConectController::class, 'storeConect'])->name('conect.store');
+<<<<<<< HEAD
 
 });
+=======
+>>>>>>> c23c9d31ef1ecc40b5a0bee84e3a2ea3d9348a5a
 
