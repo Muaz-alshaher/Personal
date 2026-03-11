@@ -31,7 +31,7 @@ class GoogleController extends Controller
         );
 
         Auth::login($user);
-     return redirect('http://192.168.78.1:8080/product');
+     return redirect('http://localhost:8080/product');
     }
 
 
