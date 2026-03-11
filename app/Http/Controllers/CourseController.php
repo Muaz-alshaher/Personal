@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllersapp\Api\V1;
+namespace App\Http\Controllers;
 
 use App\Http\Controllers\Controller;
 use App\Models\Course;

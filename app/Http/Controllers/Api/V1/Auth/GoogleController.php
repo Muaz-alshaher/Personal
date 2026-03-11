@@ -13,12 +13,12 @@ class GoogleController extends Controller
 {
     public function redirect()
     {
-        return Socialite::driver('google')->stateless()->with(['prompt' => 'select_account'])->redirect();
+        return Socialite::driver('google')->with(['prompt' => 'select_account'])->redirect();
     }
 
     public function callback()
     {
-        $googleUser = Socialite::driver('google')->stateless()->user();
+        $googleUser = Socialite::driver('google')->user();
 
         $user = User::updateOrCreate(
             ['email' => $googleUser->getEmail()],
@@ -31,7 +31,7 @@ class GoogleController extends Controller
         );
 
         Auth::login($user);
-     return redirect('http://192.168.78.1:8080/product');
+     return redirect('http://127.0.0.1:8080/product');
     }
 
 

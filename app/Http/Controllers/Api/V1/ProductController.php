@@ -11,20 +11,22 @@ class ProductController extends Controller
 
     public function store_product(Request $request)
     {
-        $request->validate([
+        $productValidated = $request->validate([
             'name' => 'required|string|max:255',
             'description' => 'required|string',
             'price' => 'required|numeric',
             'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
+            'quantity'=>'required|integer'
         ]);
 
         $product = new Product();
-        $product->name = $request->name;
-        $product->description = $request->description;
-        $product->price = $request->price;
+        $product->name = $productValidated['name'];
+        $product->description = $productValidated['description'];
+        $product->price = $productValidated['price'];
+        $product->quantity = $productValidated['quantity'];
 
         if ($request->hasFile('image')) {
-            $imagePath = $request->file('image')->store('products', 'public');
+            $imagePath = $request->file('image')->store('image/products', 'public');
             $product->image = $imagePath;
         }
 
@@ -55,21 +57,25 @@ class ProductController extends Controller
             return response()->json(['message' => 'Product not found'], 404);
         }
 
-        $request->validate([
+       $productValidated = $request->validate([
             'name' => 'sometimes|required|string|max:255',
             'description' => 'sometimes|required|string',
             'price' => 'sometimes|required|numeric',
             'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
+            'quantity'=>'sometimes|integer'
         ]);
 
         if ($request->has('name')) {
-            $product->name = $request->name;
+            $product->name = $productValidated['name'];
         }
         if ($request->has('description')) {
-            $product->description = $request->description;
+            $product->description = $productValidated['description'];
         }
         if ($request->has('price')) {
-            $product->price = $request->price;
+            $product->price = $productValidated['price'];
+        }
+        if($request->has('quantity')) {
+            $product->quantity = $productValidated['quantity'];
         }
         if ($request->hasFile('image')) {
             $imagePath = $request->file('image')->store('image/products', 'public');

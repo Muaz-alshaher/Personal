@@ -13,8 +13,11 @@ return new class extends Migration
     {
         Schema::create('conects', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('user_id')->constrained()->onDelete('cascade');
-            $table->integer('budget');//الميزانية
+            $table->string('name');
+            $table->string('email');
+            $table->string('phone');
+            $table->string('budget_text');//الميزانية كنص ومجال
+            $table->integer('budget_value');//الميزانية كقيمة
             $table->text('description'); //وصف المشروع
             $table->timestamps();
         });

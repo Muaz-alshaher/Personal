@@ -15,10 +15,24 @@ class ConectController extends Controller
                 'email'=>'string|email',
                 'phone'=>'required|string|min:10|max:13',
                 'description'=>'required|string',
-                'budget'=>'required|integer'
+                'budget'=>'required|string'
             ]
         );
-        $conect = Conect::create($conectValidated);
+        $budgetNumber = match($request->budget) {
+        'less-500' => 500,
+        '500-1000' => 1000,
+        '1000-5000' => 5000,
+        'more-5000' => 10000,
+    };
+        $conect = Conect::create(
+            [   'name'=>$conectValidated['name'],
+                'email'=>$conectValidated['email'],
+                'phone'=>$conectValidated['phone'],
+                'description'=>$conectValidated['description'],
+                'budget_text' => $conectValidated['budget'],
+                'budget_value' => $budgetNumber,
+            ]
+        );
         return response()->json(
             [
                 'message'=>'store conect successfuly',
