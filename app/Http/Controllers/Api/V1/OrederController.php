@@ -16,10 +16,6 @@ class OrederController extends Controller
         $validatedData = $request->validate([
             'user_id' => 'required|exists:users,id',
             'total_price' => 'required|numeric',
-            // 'order_items' => 'required|array',
-            // 'order_items.*.product_id' => 'required|exists:products,id',
-            // 'order_items.*.quantity' => 'required|integer|min:1',
-            // 'order_items.*.total_price' => 'required|numeric',
         ]);
 
         // Create the order

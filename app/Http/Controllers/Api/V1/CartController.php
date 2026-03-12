@@ -12,13 +12,10 @@ class CartController extends Controller
 {
     public function addToCart(Request $request)
     {
-        // Validate the request data
-        $request->validate([
+       $cartValidated = $request->validate([
             'product_id' => 'required|exists:products,id',
             'quantity' => 'required|integer|min:1',
         ]);
-
-        // Get the authenticated user
         $user = Auth::user();
         if (!$user) {
             return response()->json([
@@ -27,23 +24,21 @@ class CartController extends Controller
         }
         $cart = Cart::where('user_id', $user->id)->where('product_id', $request->product_id)->first();
         if ($cart) {
-            // Update the existing cart item
-            $cart->quantity += $request->quantity;
-            $cart->total_price = Product::find($request->product_id)->price * $cart->quantity;
+            $cart->product_id = $cartValidated['product_id'];
+            $cart->quantity += $cartValidated['quantity'];
+            $cart->total_price = Product::find($cartValidated['product_id'])->price * $cart->quantity;
             $cart->save();
 
-            $product = Product::find($request->product_id);
-            $product->quantity -= $request->quantity;
+            $product = Product::find($cartValidated['product_id']);
+            $product->quantity -= $cartValidated['quantity'];
             $product->save();
             return response()->json(['message' => 'Cart updated successfully', 'cart_item' => $cart], 200);
         }
-
-        // Create a new cart item
         $cartItem = Cart::create([
             'user_id' => $user->id,
-            'product_id' => $request->product_id,
-            'quantity' => $request->quantity,
-            'total_price' => Product::find($request->product_id)->price * $request->quantity,
+            'product_id' => $cartValidated['product_id'],
+            'quantity' => $cartValidated['quantity'],
+            'total_price' => Product::find($cartValidated['product_id'])->price * $cartValidated['quantity'],
         ]);
         $cartItem->save();
 
@@ -60,7 +55,7 @@ class CartController extends Controller
 
     public function removeFromCart($id)
     {
-        $user = auth()->user();
+        $user = Auth::user();
         $cartItem = Cart::where('id', $id)->where('user_id', $user->id)->first();
 
         if (!$cartItem) {

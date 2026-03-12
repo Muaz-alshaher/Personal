@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Profile;
+use Illuminate\Support\Facades\Auth;
 
 class ProfileController extends Controller
 {
@@ -16,6 +17,15 @@ class ProfileController extends Controller
                 'image'=>'required|image|mimes:jpeg,png,jpg,gif|max:2048'
             ]
         );
+       $profile = Profile::first();
+        if($profile) {
+             return response()->json(
+                [
+                    'message'=>'الملف الشخصي موجود مسبقا'
+                ],
+                409
+            );
+        }
         $profile = new Profile();
         $profile->name = $profileValidated['name'];
         $profile->job = $profileValidated['job'];

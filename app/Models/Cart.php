@@ -6,10 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Cart extends Model
 {
-    protected $fillable = [
-        'user_id',
-        'total_price',
-    ];
+    protected $guarded = ['id'];
 
     public function user()
     {

@@ -1,7 +1,7 @@
 <?php
 
-use App\Http\Controllers\Api\V1\Auth\GoogleController;
 use App\Http\Controllers\Api\V1\ArticalController;
+use App\Http\Controllers\Api\V1\Auth\GoogleController;
 use App\Http\Controllers\Api\V1\CartController;
 use App\Http\Controllers\Api\V1\CertificateController;
 use App\Http\Controllers\Api\V1\ConectController;
@@ -10,6 +10,8 @@ use App\Http\Controllers\Api\V1\ProductController;
 use App\Http\Controllers\Api\V1\ExperiansController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\CourseController;
+use App\Http\Controllers\AdminController;
+use App\Http\Controllers\Api\V1\Auth\LoginController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -19,12 +21,15 @@ use Illuminate\Support\Facades\Route;
 
 
 
-
-// Route::prefix('v1')->name('api.v1.')->group(function () {
+Route::prefix('v1')->name('api.v1.')->group(function () {
     // Example user resource routes
    // Route::get('/users', [AuthController::class, 'index'])->name('users.index');
-//  Route::get('/auth/google/redirect', [GoogleController::class, 'redirect']);
-//  Route::get('/auth/google/callback', [GoogleController::class, 'callback']);
+ Route::get('/auth/google/redirect', [GoogleController::class, 'redirect']);
+ Route::get('/auth/google/callback', [GoogleController::class, 'callback']);
+
+ Route::post('/login',[LoginController::class,'Login'])->name('login');
+ Route::post('/logout',[LoginController::class, 'Logout'])->name('logout') ;
+ Route::get('/show_users',[GoogleController::class, 'get_user']);
 
 Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
     return $request->user();
@@ -34,7 +39,7 @@ Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
  Route::post('/store_product' ,[ProductController::class , 'store_product'])->name('store_product');
  Route::get('/show_product' ,[ProductController::class , 'show_product'])->name('show_product');
  Route::get('/show_product/{id}',[ProductController::class,'product'])->name('product');
- Route::put('/update_product/{id}' ,[ProductController::class , 'update_product'])->name('update_product');
+ Route::post('/update_product/{id}' ,[ProductController::class , 'update_product'])->name('update_product');
  Route::delete('/delete_product/{id}' ,[ProductController::class , 'delete_product'])->name('delete_product');
  Route::get('/search_product' ,[ProductController::class , 'search_product'])->name('search_product');
  Route::middleware('auth:sanctum')->group(function () {
@@ -70,6 +75,7 @@ Route::patch('/update/certificate/{id}',[CertificateController::class, 'updateCe
 //Route::delete('/delete/certificate',[CertificateController::class, 'deleteCertificate'])->name('certificate.delete');
 //Conect
 Route::post('/store/conect',[ConectController::class, 'storeConect'])->name('conect.store');
+Route::get('/show_conect',[ConectController::class, 'get_conect'])->name('conect.get');
 //profile
 Route::post('/store/profile',[ProfileController::class, 'store_profile'])->name('profile.store');
 Route::post('/update/profile',[ProfileController::class, 'update_profile'])->name('profile.update');
@@ -80,4 +86,9 @@ Route::get('/show_profile',[ProfileController::class, 'show_profile'])->name('pr
  Route::get('/show_course' ,[CourseController::class , 'show_course'])->name('show_course');
  Route::put('/update_course/{id}' ,[CourseController::class , 'update_course'])->name('update_course');
  Route::delete('/delete_course/{id}' ,[CourseController::class , 'delete_course'])->name('delete_course');
+
+ //admin
+ Route::get('/product/count',[AdminController::class, 'number_of_products'])->name('product.name');
+Route::get('/product/revenue', [AdminController::class, 'totalRevenue'])->name('product.revenue');
+});
 

@@ -16,18 +16,18 @@ class ArticalController extends Controller
             'image'=>'required|image|mimes:jpeg,png,jpg,gif|max:2048'
             ]
         );
-        $artical = new Artical();
-        $artical->title = $artialValidated['title'];
-        $artical->content = $artialValidated['content'];
+        $articles = new Artical();
+        $articles->title = $artialValidated['title'];
+        $articles->content = $artialValidated['content'];
         if($request->hasFile('image')) {
             $artical_image = $request->file('image')->store('image/artical','public');
-            $artical->image = $artical_image ;
+            $articles->image = $artical_image ;
         }
-        $artical->save();
+        $articles->save();
         return response()->json(
             [
                 'message'=>'store artical successfuly',
-                'artical'=>$artical
+                'articles'=>$articles
             ],
             201
         );

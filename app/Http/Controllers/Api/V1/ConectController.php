@@ -41,4 +41,14 @@ class ConectController extends Controller
             201
         );
     }
+
+    public function get_conect() {
+        $contacts = Conect::all();
+        return response()->json(
+            [
+                'contacts'=>$contacts
+            ],
+            200
+        );
+    }
 }
