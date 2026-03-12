@@ -30,8 +30,11 @@ class GoogleController extends Controller
             ]
         );
 
+        // Create Sanctum token for API access
+        $token = $user->createToken('google-login-token')->plainTextToken;
+
         Auth::login($user);
-     return redirect('http://localhost:8080/product');
+        return redirect('http://localhost:8080/product?token=' . $token);
     }
 
 
