@@ -3,6 +3,7 @@
 use App\Http\Controllers\Api\V1\ArticalController;
 use App\Http\Controllers\Api\V1\Auth\GoogleController;
 use App\Http\Controllers\Api\V1\Auth\LoginController;
+use App\Http\Controllers\Api\V1\Auth\TowFactorController;
 use App\Http\Controllers\Api\V1\CartController;
 use App\Http\Controllers\Api\V1\CertificateController;
 use App\Http\Controllers\Api\V1\ConectController;
@@ -28,6 +29,13 @@ Route::prefix('v1')->name('api.v1.')->group(function () {
 
  Route::post('login',[LoginController::class,'Login'])->name('login');
  Route::post('logout',[LoginController::class, 'Logout'])->name('logout') ;
+
+ Route::post('/2fa/login', [TowFactorController::class, 'login'])->name('2fa.login');
+ Route::middleware('auth:sanctum')->group(function () {
+    Route::post('/2fa/enable', [TowFactorController::class, 'enable'])->name('2fa.enable');
+    Route::post('/2fa/disable', [TowFactorController::class, 'disable'])->name('2fa.disable');
+    Route::post('/2fa/verify', [TowFactorController::class, 'verify'])->name('2fa.verify');
+ });
 
 // Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
 //     return $request->user();

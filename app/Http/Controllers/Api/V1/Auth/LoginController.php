@@ -17,6 +17,7 @@ class LoginController extends Controller
             'password' => 'required|string|max:8',
         ]);
 
+
         $admin = User::where('role', 'admin')->first();
         if (!$admin) {
             $user = new User();
@@ -36,6 +37,11 @@ class LoginController extends Controller
         } else {
             if (Auth::attempt($credentials)) {
 
+                $user = Auth::user();
+                if($user->two_factor_enabled){
+                    return response()->json(['requires_2fa'=>true,
+                                             'user_id'=>$user->id], 200);
+                }
                 $token = $admin->createToken('auth_token')->plainTextToken;
 
                 return response()->json([
