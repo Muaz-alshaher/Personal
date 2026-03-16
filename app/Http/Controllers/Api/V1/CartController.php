@@ -32,6 +32,7 @@ class CartController extends Controller
             $product = Product::find($cartValidated['product_id']);
             $product->quantity -= $cartValidated['quantity'];
             $product->save();
+            $cart->load('product');
             return response()->json(['message' => 'Cart updated successfully', 'cart_item' => $cart], 200);
         }
         $cartItem = Cart::create([
@@ -41,8 +42,47 @@ class CartController extends Controller
             'total_price' => Product::find($cartValidated['product_id'])->price * $cartValidated['quantity'],
         ]);
         $cartItem->save();
-
+        $cartItem->load('product');
         return response()->json(['message' => 'Product added to cart successfully', 'cart_item' => $cartItem], 201);
+    }
+
+    public function updateCart(Request $request,$id) {
+        $user = Auth::user();
+        if (!$user) {
+            return response()->json([
+                'message' => 'Unauthenticated'
+            ], 401);
+        }
+        $requestValidate = $request->validate([
+        'quantity' => 'required|integer|min:1'
+    ]);
+        $cartItem = Cart::findOrFail($id);
+        $product = Product::FindOrFail($cartItem->product_id);
+        $cartItem->update([
+        'quantity' => $requestValidate['quantity'],
+        'total_price' => $product->price * $requestValidate['quantity']
+    ]);
+    $cartItem->load('product');
+     return response()->json([
+        'message' => 'updated',
+        'cart_item' => $cartItem
+    ]);
+    //     $cartValidated = $request->validate([
+    //     'quantity' => 'required|integer|min:1'
+    // ]);
+    //     $product = Product::findOrFail($productId);
+    //     $cartItem = Cart::where('user_id',$user->id)->where('product_id',$productId)->firstOrFail();
+    //     $totalPrice = $product->price * $cartValidated['quantity'];
+    //     $cartItem->update(
+    //         [
+    //             'quantity'=>$cartValidated['quantity'],
+    //             'total_price'=>$totalPrice
+    //         ]
+    //     );
+    //      return response()->json([
+    //     'message' => 'Cart updated successfully',
+    //     'cart_item' => $cartItem
+    // ]);
     }
 
     public function viewCart()

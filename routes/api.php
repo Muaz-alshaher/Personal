@@ -44,6 +44,7 @@ Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
  Route::get('/search_product' ,[ProductController::class , 'search_product'])->name('search_product');
  Route::middleware('auth:sanctum')->group(function () {
 Route::post('/add_to_cart' ,[CartController::class , 'addToCart'])->name('addToCart');
+Route::patch('/update_cart/{id}',[CartController::class, 'updateCart']);
 Route::get('/show_cart_user' ,[CartController::class , 'viewCart'])->name('viewCart');
 Route::delete('/remove_from_cart/{id}' ,[CartController::class , 'removeFromCart'])->name('removeFromCart');
 

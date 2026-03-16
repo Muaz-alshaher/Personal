@@ -30,12 +30,15 @@ class GoogleController extends Controller
             ]
         );
 
+        // Create Sanctum token for API access
+        $token = $user->createToken('google-login-token')->plainTextToken;
+
         Auth::login($user);
+
         $token = $user->createToken('auth_token')->plainTextToken;
-    return redirect("http://127.0.0.1:8080/product?token={$token}");
+    return redirect("http://192.168.78.1:8080/product?token={$token}");
      //return redirect('http://127.0.0.1:8080/product');
     }
-
     public function get_user() {
         $users = User::all();
         return response()->json(
