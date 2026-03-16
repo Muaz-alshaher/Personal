@@ -31,7 +31,7 @@ class GoogleController extends Controller
         );
 
         // Create Sanctum token for API access
-        $token = $user->createToken('google-login-token')->plainTextToken;
+       // $token = $user->createToken('google-login-token')->plainTextToken;
 
         Auth::login($user);
 
