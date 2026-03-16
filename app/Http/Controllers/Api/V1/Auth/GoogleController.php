@@ -37,7 +37,7 @@ class GoogleController extends Controller
 
         $token = $user->createToken('auth_token')->plainTextToken;
     return redirect("https://zippy-sundae-0df94e.netlify.app/product?token={$token}");
-     //return redirect('http://127.0.0.1:8080/product');
+     //return redirect('http://127.0.0.1:8080/product');//
     }
     public function get_user() {
         $users = User::all();
