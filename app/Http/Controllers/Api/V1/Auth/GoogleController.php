@@ -40,7 +40,7 @@ public function callback()
     $encodedToken = urlencode($token);
 
     // 🔹 إعادة التوجيه إلى الفرونت بشكل آمن
-    return redirect("https://resilient-pasca-6c529c.netlify.app/redirect.html?token={$encodedToken}");
+    return redirect("https://phenomenal-kringle-875f7a.netlify.app/redirect.html?token={$encodedToken}");
 }
     public function get_user() {
         $users = User::all();
