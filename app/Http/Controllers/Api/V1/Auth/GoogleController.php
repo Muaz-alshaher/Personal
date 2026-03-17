@@ -39,7 +39,7 @@ class GoogleController extends Controller
     $encodedToken = urlencode($token);
 
     // 🔹 إعادة التوجيه إلى الفرونت بشكل آمن
-    return redirect("https://luminous-zabaione-4fce7b.netlify.app/product?token={$encodedToken}");
+    return redirect("https://peppy-nougat-24ec5b.netlify.app/product?token={$encodedToken}");
 }
     public function get_user() {
         $users = User::all();
