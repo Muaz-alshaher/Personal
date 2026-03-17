@@ -25,10 +25,16 @@ class ProductController extends Controller
         $product->price = $productValidated['price'];
         $product->quantity = $productValidated['quantity'];
 
-        if ($request->hasFile('image')) {
-            $imagePath = $request->file('image')->store('image/products', 'public');
-            $product->image = $imagePath;
-        }
+        // if ($request->hasFile('image')) {
+        //     $imagePath = $request->file('image')->store('image/products', 'public');
+        //     $product->image = $imagePath;
+        // }
+         if ($request->hasFile('image')) {
+        // نخزن الصورة مباشرة في public/images/artical
+        $imageName = time() . '_' . $request->file('image')->getClientOriginalName();
+        $request->file('image')->move(public_path('images/product'), $imageName);
+        $product->image = 'images/product/' . $imageName; // نخزن فقط المسار النسبي
+    }
 
         $product->save();
 

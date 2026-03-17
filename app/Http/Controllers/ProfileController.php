@@ -30,10 +30,16 @@ class ProfileController extends Controller
         $profile->name = $profileValidated['name'];
         $profile->job = $profileValidated['job'];
         $profile->bio = $profileValidated['bio'];
-        if($request->hasFile('image')) {
-            $path_image = $request->file('image')->store('image/profile','public');
-            $profile->image = $path_image;
-        }
+            if ($request->hasFile('image')) {
+        // نخزن الصورة مباشرة في public/images/artical
+        $imageName = time() . '_' . $request->file('image')->getClientOriginalName();
+        $request->file('image')->move(public_path('images/profile'), $imageName);
+        $profile->image = 'images/profile/' . $imageName; // نخزن فقط المسار النسبي
+    }
+        // if($request->hasFile('image')) {
+        //     $path_image = $request->file('image')->store('image/profile','public');
+        //     $profile->image = $path_image;
+        // }
         $profile->save();
         return response()->json(
             [

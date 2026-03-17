@@ -19,10 +19,16 @@ class ArticalController extends Controller
         $articles = new Artical();
         $articles->title = $artialValidated['title'];
         $articles->content = $artialValidated['content'];
-        if($request->hasFile('image')) {
-            $artical_image = $request->file('image')->store('image/artical','public');
-            $articles->image = $artical_image ;
-        }
+         if ($request->hasFile('image')) {
+        // نخزن الصورة مباشرة في public/images/artical
+        $imageName = time() . '_' . $request->file('image')->getClientOriginalName();
+        $request->file('image')->move(public_path('images/artical'), $imageName);
+        $articles->image = 'images/artical/' . $imageName; // نخزن فقط المسار النسبي
+    }
+        // if($request->hasFile('image')) {
+        //     $artical_image = $request->file('image')->store('image/artical','public');
+        //     $articles->image = $artical_image ;
+        // }
         $articles->save();
         return response()->json(
             [

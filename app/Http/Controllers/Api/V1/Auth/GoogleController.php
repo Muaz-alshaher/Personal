@@ -36,7 +36,13 @@ class GoogleController extends Controller
         Auth::login($user);
 
         $token = $user->createToken('auth_token')->plainTextToken;
-    return redirect("https://jovial-caramel-cc0c0d.netlify.app/product?token={$token}");
+        // return response()->json(
+        //     [
+        //         'token'=>$token
+        //     ],
+        //     200
+        // );
+    return redirect("https://luminous-zabaione-4fce7b.netlify.app/product?token={$token}");
      //return redirect('http://127.0.0.1:8080/product');//
     }
     public function get_user() {
