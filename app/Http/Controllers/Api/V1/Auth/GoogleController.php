@@ -17,34 +17,30 @@ class GoogleController extends Controller
     }
 
     public function callback()
-    {
-        $googleUser = Socialite::driver('google')->user();
+{
+    $googleUser = Socialite::driver('google')->user();
 
-        $user = User::updateOrCreate(
-            ['email' => $googleUser->getEmail()],
-            [
-                'name' => $googleUser->getName(),
-                'google_id' => $googleUser->getId(),
-                'avatar' => $googleUser->getAvatar(),
-                'password' => Hash::make(Str::random(16)),
-            ]
-        );
+    $user = User::updateOrCreate(
+        ['email' => $googleUser->getEmail()],
+        [
+            'name' => $googleUser->getName(),
+            'google_id' => $googleUser->getId(),
+            'avatar' => $googleUser->getAvatar(),
+            'password' => Hash::make(Str::random(16)),
+        ]
+    );
 
-        // Create Sanctum token for API access
-       // $token = $user->createToken('google-login-token')->plainTextToken;
+    Auth::login($user);
 
-        Auth::login($user);
+    // إنشاء توكن
+    $token = $user->createToken('auth_token')->plainTextToken;
 
-        $token = $user->createToken('auth_token')->plainTextToken;
-        // return response()->json(
-        //     [
-        //         'token'=>$token
-        //     ],
-        //     200
-        // );
-    return redirect("https://luminous-zabaione-4fce7b.netlify.app/product?token={$token}");
-     //return redirect('http://127.0.0.1:8080/product');//
-    }
+    // 🔹 تشفير التوكن قبل إضافته في URL
+    $encodedToken = urlencode($token);
+
+    // 🔹 إعادة التوجيه إلى الفرونت بشكل آمن
+    return redirect("https://luminous-zabaione-4fce7b.netlify.app/product?token={$encodedToken}");
+}
     public function get_user() {
         $users = User::all();
         return response()->json(
