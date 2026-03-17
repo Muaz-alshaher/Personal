@@ -12,13 +12,14 @@ use Illuminate\Support\Str;
 class GoogleController extends Controller
 {
     public function redirect()
-    {
-        return Socialite::driver('google')->with(['prompt' => 'select_account'])->redirect();
-    }
-
-    public function callback()
 {
-    $googleUser = Socialite::driver('google')->user();
+    return Socialite::driver('google')->stateless()->with(['prompt' => 'select_account'])->redirect();
+}
+
+public function callback()
+{
+    // 🔹 استخدام stateless هنا أيضًا
+    $googleUser = Socialite::driver('google')->stateless()->user();
 
     $user = User::updateOrCreate(
         ['email' => $googleUser->getEmail()],
